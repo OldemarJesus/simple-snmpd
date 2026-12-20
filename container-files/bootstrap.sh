@@ -19,7 +19,10 @@ log() {
 CONF_ARGS=""
 if [ -n "${SNMP_CONF_FILE:-}" ]; then
   if [ -f "${SNMP_CONF_FILE}" ]; then
-    CONF_ARGS="-c ${SNMP_CONF_FILE}"
+    # -C: skip the default config search path, otherwise the same file
+    # (/etc/snmp/snmpd.conf) gets parsed twice and directives like
+    # includeAllDisks fail with "already specified".
+    CONF_ARGS="-C -c ${SNMP_CONF_FILE}"
   else
     log "WARNING: SNMP_CONF_FILE=${SNMP_CONF_FILE} not found, using snmpd defaults"
   fi
