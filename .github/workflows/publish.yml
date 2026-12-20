@@ -14,8 +14,13 @@ jobs:
       packages: write
 
     steps:
+      # actions/checkout does not support SHA-256 repositories, so clone manually.
       - name: Checkout
-        uses: actions/checkout@v4
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git clone --depth 1 --branch "${{ github.ref_name }}" \
+            "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" .
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v3
