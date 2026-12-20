@@ -1,0 +1,17 @@
+services:
+  snmpd:
+    build: .
+    image: polinux/snmpd:latest   # swap for your own registry tag if you publish the image
+    container_name: snmpd
+    restart: unless-stopped
+    network_mode: host            # host mode uses host port 161 directly (no `ports:`)
+    privileged: true
+    volumes:
+      - /volume1/docker/containers/snmp/snmpd.conf:/etc/snmp/snmpd.conf:ro
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /dev:/dev:ro
+      - /etc/os-release:/etc/os-release:ro
+      - /volume1:/host/volume1:ro
+    environment:
+      - SNMP_CONF_FILE=/etc/snmp/snmpd.conf
